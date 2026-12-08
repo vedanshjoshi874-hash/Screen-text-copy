@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Screen Text Copier",
+  "version": "1.0",
+  "description": "Drag a box over anything on screen (even video) and copy the text inside it using OCR.",
+  "permissions": ["activeTab", "scripting", "offscreen", "clipboardWrite"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Copy text from screen" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+C" } }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
